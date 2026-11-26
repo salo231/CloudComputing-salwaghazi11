@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تاقیگە و توێژینەوەی کڵاود و زیرەکی دەستکرد | Cloud & AI Academic Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: rgba(17, 24, 39, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f87171;
+      --shadow-lg: 0 20px 45px -15px rgba(2, 6, 23, 0.75);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 85% 22%, rgba(129, 140, 248, 0.11), transparent 40%),
+        linear-gradient(180deg, var(--bg-primary) 0%, #070c17 100%);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--accent-sky);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-sky);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-indigo));
+      color: #061021;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-accent);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 58px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-sky);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 660px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    .telemetry-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .telemetry-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .telemetry-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 580px;
+    }
+
+    /* Simulator Section */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .node-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      transition: var(--transition);
+    }
+
+    .node-card.active {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .node-card.stopped {
+      opacity: 0.72;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .node-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .node-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .node-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .console-box {
+      background: #060a14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-line {
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
+    }
+
+    .log-time {
+      color: var(--accent-sky);
+      margin-left: 6px;
+    }
+
+    /* Hub & Resources */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-sky);
+      color: var(--text-primary);
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .resource-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .resource-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .clo-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: var(--accent-indigo);
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .resource-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .resource-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .resource-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist */
+    .task-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-sky);
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      color: var(--accent-rose);
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    /* About & Footer */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .credit-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .credit-ckb {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .credit-en {
+      font-size: 0.88rem;
+      color: var(--accent-sky);
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 0 34px;
+      margin-top: 24px;
+      background: rgba(7, 12, 23, 0.8);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-close {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .modal-body-text {
+      background: #070c17;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      margin-bottom: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .sim-grid,
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        background: rgba(11, 17, 32, 0.98);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 14px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-metrics,
+      .nodes-grid,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.45)" />
+          <path d="M13 25h14.5a4.5 4.5 0 0 0 .4-9 6.5 6.5 0 0 0-12.6-1.8A4.2 4.2 0 0 0 13 25Z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="15" cy="18" r="1.5" fill="#818cf8" />
+          <circle cx="25" cy="19" r="1.5" fill="#34d399" />
+          <path d="M15 18L20 22L25 19" stroke="#f8fafc" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">تاقیگەی توێژینەوەی کڵاود و زیرەکی دەستکرد</span>
+          <span class="brand-sub">Cloud &amp; AI Academic Lab</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#simulator">تاقیکردنەوەی کڵاود</a></li>
+          <li><a href="#hub">سەرچاوە و ئەرکەکان</a></li>
+          <li><a href="#about">دەربارە وێبسایتەکەمان</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="openLoginBtn">چوونەژوورەوە</button>
+        <a href="#hub" class="btn btn-primary btn-sm">سەرچاوەکانی کۆرس</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="کردنەوەی پێڕست">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">ژینگەی فێربوونی ئەکادیمی • کۆرسی کڵاود کۆمپیوتینگ</div>
+          <h1>پلاتفۆرمی <span>کڵاود و زیرەکی دەستکرد</span> بۆ خوێندن و توێژینەوەی زانستی</h1>
+          <p>
+            سەکۆیەکی ئەکادیمی بۆ تێگەیشتن لە بنەماکانی هەژماری هەوری (Cloud Computing)، تاقیکردنەوەی ڕۆڵی نۆدەکانی سیستەم، ڕێکخستنی سەرچاوەکانی خوێندن بەپێی ئەنجامەکانی فێربوون (CLOs)، و بەدواداچوونی ئەرکەکانی کۆرس.
+          </p>
+          <div class="hero-cta">
+            <a href="#simulator" class="btn btn-primary">دەستپێکردنی لابی کڵاود</a>
+            <a href="#hub" class="btn btn-ghost">بینینی پەڕاو و ئەرکەکان</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-val" id="heroCpu">34%</div>
+              <div class="metric-label">بەکارهێنانی ناوەندی CPU</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="heroLatency">18 ms</div>
+              <div class="metric-label">خێرایی وەڵامدانەوە</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="heroActiveNodes">4 / 4</div>
+              <div class="metric-label">نۆدە چالاکەکانی کڵاود</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div>
+            <div class="panel-header">
+              <span class="panel-title">کڵەستەری ئەکادیمی</span>
+              <span class="status-dot">چالاک</span>
+            </div>
+            <div class="telemetry-list" style="margin-top: 14px;">
+              <div class="telemetry-item">
+                <div class="telemetry-top">
+                  <span>CPU Cluster Load</span>
+                  <span id="cpuText">34%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="cpuBar" style="width: 34%;"></div>
+                </div>
+              </div>
+              <div class="telemetry-item">
+                <div class="telemetry-top">
+                  <span>Memory Allocation (RAM)</span>
+                  <span id="ramText">52%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="ramBar" style="width: 52%;"></div>
+                </div>
+              </div>
+              <div class="telemetry-item">
+                <div class="telemetry-top">
+                  <span>AI Inference Queue</span>
+                  <span id="aiText">28%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="aiBar" style="width: 28%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">
+            تێبینی: ئەم داتایانە بۆ مەبەستی فێربوون و پیشاندنی ئەکادیمی لە ناو وێبسایتەکەماندا دروستکراون.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Cloud & AI Simulator -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Interactive Cloud Lab</span>
+            <h2 class="section-title">تاقیکردنەوەی نۆدەکانی کڵاود و AI</h2>
+          </div>
+          <p class="section-desc">
+            دەتوانیت هەر نۆدێک چالاک بکەیت یان ڕابگریت و تاقیکردنەوەی بار (Load Test) ئەنجام بدەیت بۆ بینینی گۆڕانکاری لە بەکارهێنانی سەرچاوەکان.
+          </p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card">
+            <div class="nodes-grid" id="nodesGrid"></div>
+            <div class="sim-controls">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="runLoadBtn">ئەنجامدانی Load Test</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="resetNodesBtn">ڕێکخستنەوەی نۆدەکان</button>
+              </div>
+              <span style="font-size: 0.82rem; color: var(--text-muted);" id="simSummary">هەموو خزمەتگوزارییەکان ئامادەن</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-header" style="margin-bottom: 12px;">
+              <span class="panel-title">تۆماری چالاکییەکانی سیستەم (System Log)</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearLogBtn">پاککردنەوە</button>
+            </div>
+            <div class="console-box" id="consoleLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Student Hub -->
+    <section id="hub">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Student Hub &amp; CLOs</span>
+            <h2 class="section-title">سەرچاوەکانی خوێندن و بەڕێوەبردنی ئەرکەکان</h2>
+          </div>
+          <p class="section-desc">
+            سەرچاوەکان بەپێی پۆلێن و ئەنجامەکانی فێربوون (CLOs) فلتەر بکە، پەڕاوەکان بخوێنەرەوە، و لیستی ئەرکەکانی خۆت ڕێکبخە.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button type="button" class="filter-btn active" data-filter="all">هەموو سەرچاوەکان</button>
+          <button type="button" class="filter-btn" data-filter="cloud">بنەماکانی کڵاود</button>
+          <button type="button" class="filter-btn" data-filter="ai">زیرەکی دەستکرد لە کڵاود</button>
+          <button type="button" class="filter-btn" data-filter="security">ئاسایش و گەیاندن</button>
+        </div>
+
+        <div class="hub-grid">
+          <div class="resources-grid" id="resourcesGrid"></div>
+
+          <div class="card">
+            <div class="panel-header" style="margin-bottom: 14px;">
+              <span class="panel-title">چێکلیستی ئەرکەکانی کۆرس</span>
+              <span style="font-size: 0.8rem; color: var(--accent-sky);" id="taskCounter">0 / 0 تەواو</span>
+            </div>
+            <form class="task-form" id="taskForm">
+              <input type="text" class="input-field" id="taskInput" placeholder="ئەرکێکی نوێ زیاد بکە (بۆ نموونە: پێداچوونەوە بە Service Models)..." required />
+              <button type="submit" class="btn btn-primary btn-sm">زیادکردن</button>
+            </form>
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="about-card">
+          <span class="section-tag">About &amp; Attribution</span>
+          <h2 class="section-title" style="margin-bottom: 10px;">دەربارەی پرۆژە</h2>
+          <p style="color: var(--text-secondary);">
+            ئەم وێبسایتە وەک پرۆژەیەکی ئەکادیمی بۆ وانەی کڵاود کۆمپیوتینگ دروستکراوە تا تێگەیشتن لە تەلارسازیی کڵاود، دابەشکردنی سەرچاوەکان، و بەکارهێنانی زیرەکی دەستکرد لە ژینگەی هەوریدا بە شێوەیەکی کرداری و ڕێکخراو پیشان بدات.
+          </p>
+
+          <div class="credit-box">
+            <div class="credit-ckb">دروستکراوە بۆ ئەکادیمیای زانیاری بە بەشداری شەوگار جاسم، باخان سەرکەوت و سەلوا غازی</div>
+            <div class="credit-en">Created for Zanyare Academy with participation by Shawgar Jasm, Bakhan Sarkawt, and Salwa Ghazi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Resource Preview Modal -->
+  <div class="modal-backdrop" id="resourceModal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="resModalTitle" style="font-size: 1.05rem;">وردەکاری سەرچاوە</h3>
+        <button type="button" class="modal-close" id="closeResModal">✕</button>
+      </div>
+      <div id="resModalMeta" style="font-size: 0.82rem; color: var(--accent-sky); margin-bottom: 10px;"></div>
+      <div class="modal-body-text" id="resModalContent"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-primary btn-sm" id="downloadNoteBtn">داگرتنی پەڕاو (.txt)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeResModalBtn">داخستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Academic Login Modal -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="loginModalTitle" style="font-size: 1.05rem;">چوونەژوورەوەی ئەکادیمی</h3>
+        <button type="button" class="modal-close" id="closeLoginModal">✕</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="studentName">ناوی خوێندکار یان مامۆستا</label>
+          <input type="text" class="input-field" id="studentName" placeholder="بۆ نموونە: شەوگەر جاسم" required />
+        </div>
+        <div class="form-group">
+          <label for="studentRole">پۆلێن</label>
+          <select class="input-field" id="studentRole">
+            <option value="خوێندکاری کۆرسی کڵاود">خوێندکاری کۆرسی کڵاود</option>
+            <option value="مامۆستا / سەرپەرشتیار">مامۆستا / سەرپەرشتیار</option>
+            <option value="توێژەر">توێژەر</option>
+          </select>
+        </div>
+        <div id="loginStatus" style="font-size: 0.85rem; color: var(--accent-emerald); margin-bottom: 12px;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="submit" class="btn btn-primary btn-sm">تۆمارکردنی دانیشتن</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="closeLoginModalBtn">داخستن</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Cloud Nodes State
+    const initialNodes = [
+      {
+        id: 'compute-vm',
+        name: 'Compute VM',
+        role: 'Virtual Compute Instances',
+        desc: 'جێبەجێکردنی کۆد و پرۆسێسەکانی سێرڤەر بە شێوەی مەجازی.',
+        cpu: 38,
+        active: true
+      },
+      {
+        id: 'cloud-storage',
+        name: 'Cloud Storage',
+        role: 'Object & Dataset Storage',
+        desc: 'هەڵگرتنی داتاسێت، پەڕاوەکان و باکئەپی تاقیکردنەوەکان.',
+        cpu: 24,
+        active: true
+      },
+      {
+        id: 'ai-neural',
+        name: 'AI Neural Engine',
+        role: 'ML Training & Inference',
+        desc: 'ڕاهێنان و شیکاری مۆدێلەکانی زیرەکی دەستکرد لەسەر کڵاود.',
+        cpu: 52,
+        active: true
+      },
+      {
+        id: 'edge-cdn',
+        name: 'Edge CDN',
+        role: 'Distributed Content Delivery',
+        desc: 'گەیاندنی ناوەڕۆک بە کەمترین دواکەوتن بۆ بەکارهێنەران.',
+        cpu: 22,
+        active: true
+      }
+    ];
+
+    let nodes = JSON.parse(JSON.stringify(initialNodes));
+    const nodesGrid = document.getElementById('nodesGrid');
+    const consoleLog = document.getElementById('consoleLog');
+
+    function addLog(message) {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.innerHTML = `<span class="log-time">[${timeStr}]</span> ${message}`;
+      consoleLog.prepend(line);
+    }
+
+    function updateTelemetry() {
+      const activeList = nodes.filter(n => n.active);
+      const avgCpu = activeList.length
+        ? Math.min(98, Math.round(activeList.reduce((acc, n) => acc + n.cpu, 0) / activeList.length))
+        : 0;
+      const ramVal = activeList.length ? Math.min(95, 22 + activeList.length * 14) : 12;
+      const aiNode = nodes.find(n => n.id === 'ai-neural');
+      const aiVal = aiNode && aiNode.active ? Math.min(96, aiNode.cpu + 8) : 0;
+      const latencyVal = activeList.length === 0
+        ? 'N/A'
+        : `${Math.max(9, 46 - activeList.length * 7)} ms`;
+
+      document.getElementById('heroCpu').textContent = `${avgCpu}%`;
+      document.getElementById('heroLatency').textContent = latencyVal;
+      document.getElementById('heroActiveNodes').textContent = `${activeList.length} / ${nodes.length}`;
+
+      document.getElementById('cpuText').textContent = `${avgCpu}%`;
+      document.getElementById('cpuBar').style.width = `${avgCpu}%`;
+
+      document.getElementById('ramText').textContent = `${ramVal}%`;
+      document.getElementById('ramBar').style.width = `${ramVal}%`;
+
+      document.getElementById('aiText').textContent = `${aiVal}%`;
+      document.getElementById('aiBar').style.width = `${aiVal}%`;
+
+      document.getElementById('simSummary').textContent =
+        activeList.length === nodes.length
+          ? 'هەموو نۆدەکانی کڵاود چالاکن'
+          : `${activeList.length} لە کۆی ${nodes.length} نۆد چالاکە`;
+    }
+
+    function renderNodes() {
+      nodesGrid.innerHTML = '';
+      nodes.forEach((node, idx) => {
+        const card = document.createElement('div');
+        card.className = `node-card ${node.active ? 'active' : 'stopped'}`;
+        card.innerHTML = `
+          <div class="node-top">
+            <span class="node-name">${node.name}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-toggle-idx="${idx}">
+              ${node.active ? 'ڕاگرتن' : 'چالاککردن'}
+            </button>
+          </div>
+          <div class="node-role">${node.role}</div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">${node.desc}</p>
+          <div class="node-meta">
+            <span>Status: ${node.active ? 'ONLINE' : 'STOPPED'}</span>
+            <span>Load: ${node.active ? node.cpu + '%' : '0%'}</span>
+          </div>
+        `;
+        nodesGrid.appendChild(card);
+      });
+
+      nodesGrid.querySelectorAll('[data-toggle-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-toggle-idx'));
+          nodes[i].active = !nodes[i].active;
+          addLog(`${nodes[i].name} گۆڕدرا بۆ دۆخی ${nodes[i].active ? 'ONLINE' : 'STOPPED'}.`);
+          renderNodes();
+          updateTelemetry();
+        });
+      });
+    }
+
+    document.getElementById('runLoadBtn').addEventListener('click', () => {
+      nodes = nodes.map(n => {
+        if (!n.active) return n;
+        const nextCpu = Math.min(94, Math.max(18, n.cpu + Math.floor(Math.random() * 25) - 8));
+        return { ...n, cpu: nextCpu };
+      });
+      addLog('تاقیکردنەوەی بار (Cluster Load Test) جێبەجێ کرا و ڕێژەی بەکارهێنان نوێکرایەوە.');
+      renderNodes();
+      updateTelemetry();
+    });
+
+    document.getElementById('resetNodesBtn').addEventListener('click', () => {
+      nodes = JSON.parse(JSON.stringify(initialNodes));
+      addLog('هەموو نۆدەکان گەڕێندرانەوە بۆ دۆخی سەرەتایی.');
+      renderNodes();
+      updateTelemetry();
+    });
+
+    document.getElementById('clearLogBtn').addEventListener('click', () => {
+      consoleLog.innerHTML = '';
+      addLog('تۆماری چالاکییەکان پاککرایەوە.');
+    });
+
+    // Resources Data
+    const resources = [
+      {
+        id: 'res-1',
+        category: 'cloud',
+        clo: 'CLO-1 • Cloud Fundamentals',
+        title: 'مۆدێلەکانی خزمەتگوزاری کڵاود (IaaS, PaaS, SaaS)',
+        desc: 'بەراوردکردنی ئاستی کۆنتڕۆڵ و بەرپرسیارێتی لە نێوان ژێرخان، پلاتفۆرم، و نەرمەکاڵا.',
+        type: 'پەڕاوی خوێندن',
+        notes: `پوختەی وانە: مۆدێلەکانی خزمەتگوزاری کڵاود (IaaS, PaaS, SaaS)
+
+1. IaaS (Infrastructure as a Service): دابینکردنی سێرڤەری مەجازی (VMs)، تۆڕ و کۆگا؛ گونجاو بۆ کۆنتڕۆڵی زیاتر.
+2. PaaS (Platform as a Service): ژینگەی ئامادە بۆ گەشەپێدان و بڵاوکردنەوەی ئەپڵیکەیشن بەبێ سەرقاڵبوون بە سیستەمی کارپێکەر.
+3. SaaS (Software as a Service): نەرمەکاڵای تەواو ئامادە لەسەر وێب کە ڕاستەوخۆ بەکاردەهێنرێت.`
+      },
+      {
+        id: 'res-2',
+        category: 'ai',
+        clo: 'CLO-2 • AI & Distributed Compute',
+        title: 'ڕاهێنانی مۆدێلەکانی AI لەسەر ژینگەی هەوری',
+        desc: 'تێگەیشتن لە چۆنیەتی دابەشکردنی داتا و جێبەجێکردنی Inference بە خێرایی بەرز.',
+        type: 'تاقیکردنەوەی تاقیگە',
+        notes: `پوختەی وانە: زیرەکی دەستکرد لەسەر کڵاود
+
+- ڕاهێنانی مۆدێلەکان پێویستی بە توانای هەژماری بەرز و کۆگای داتای گەورە هەیە.
+- کڵاود ڕێگە دەدات بەپێی پێویست سەرچاوەکان زیاد یان کەم بکرێنەوە (Scalability).
+- جیاوازی نێوان Training (ڕاهێنان) و Inference (بەکارهێنان بۆ پێشبینی و شیکاری).`
+      },
+      {
+        id: 'res-3',
+        category: 'cloud',
+        clo: 'CLO-3 • Virtualization & Scaling',
+        title: 'پێوانەکردنی توانا (Horizontal vs Vertical Scaling)',
+        desc: 'کەی سەرچاوەی نۆدێک زیاد دەکرێت و کەی نۆدی زیاتر زیاد دەکرێت بۆ خۆڕاگری سیستەم.',
+        type: 'کورتەی وانە',
+        notes: `پوختەی وانە: Scaling لە هەژماری هەوریدا
+
+- Vertical Scaling: زیادکردنی CPU یان RAM بۆ هەمان سێرڤەر.
+- Horizontal Scaling: زیادکردنی ژمارەی نۆدەکان بۆ دابەشکردنی بار (Load Balancing).
+- کۆمبینەیشنی هەردووکیان یارمەتی بەرزکردنەوەی Availability دەدات.`
+      },
+      {
+        id: 'res-4',
+        category: 'security',
+        clo: 'CLO-4 • Cloud Security & Edge',
+        title: 'ناسنامە، دەسەڵات (IAM) و گەیاندن لە ڕێگەی Edge',
+        desc: 'بنەماکانی پاراستنی هەژمارەکان و کەمکردنەوەی Latency لە ڕێگەی نۆدەکانی Edge.',
+        type: 'پەڕاوی خوێندن',
+        notes: `پوختەی وانە: ئاسایش و Edge Delivery
+
+- Principle of Least Privilege: پێدانی تەنها ئەو دەسەڵاتەی کە بۆ کارەکە پێویستە.
+- Edge CDN: نزیککردنەوەی داتا لە بەکارهێنەر بۆ کەمکردنەوەی کاتی چاوەڕوانی.
+- چاودێریکردنی لۆگەکان بۆ دۆزینەوەی کێشە و هەڵەکان.`
+      }
+    ];
+
+    const resourcesGrid = document.getElementById('resourcesGrid');
+    const filterBar = document.getElementById('filterBar');
+    let activeFilter = 'all';
+
+    function renderResources() {
+      resourcesGrid.innerHTML = '';
+      const filtered = activeFilter === 'all'
+        ? resources
+        : resources.filter(r => r.category === activeFilter);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'resource-card';
+        card.innerHTML = `
+          <div>
+            <span class="clo-badge">${item.clo}</span>
+            <h3 class="resource-title">${item.title}</h3>
+            <p class="resource-desc">${item.desc}</p>
+          </div>
+          <div class="resource-foot">
+            <span>${item.type}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-res="${item.id}">خوێندنەوە</button>
+          </div>
+        `;
+        resourcesGrid.appendChild(card);
+      });
+
+      resourcesGrid.querySelectorAll('[data-open-res]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = resources.find(r => r.id === btn.getAttribute('data-open-res'));
+          if (found) openResourceModal(found);
+        });
+      });
+    }
+
+    filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter');
+        renderResources();
+      });
+    });
+
+    // Resource Modal & Download
+    const resourceModal = document.getElementById('resourceModal');
+    let currentModalResource = null;
+
+    function openResourceModal(res) {
+      currentModalResource = res;
+      document.getElementById('resModalTitle').textContent = res.title;
+      document.getElementById('resModalMeta').textContent = `${res.clo} • ${res.type}`;
+      document.getElementById('resModalContent').textContent = res.notes;
+      resourceModal.classList.add('open');
+    }
+
+    function closeResourceModal() {
+      resourceModal.classList.remove('open');
+    }
+
+    document.getElementById('closeResModal').addEventListener('click', closeResourceModal);
+    document.getElementById('closeResModalBtn').addEventListener('click', closeResourceModal);
+    resourceModal.addEventListener('click', e => {
+      if (e.target === resourceModal) closeResourceModal();
+    });
+
+    document.getElementById('downloadNoteBtn').addEventListener('click', () => {
+      if (!currentModalResource) return;
+      const blob = new Blob([currentModalResource.notes], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentModalResource.id}-note.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Task Checklist
+    const defaultTasks = [
+      { id: 1, text: 'پێداچوونەوە بە جیاوازی IaaS، PaaS و SaaS', done: true },
+      { id: 2, text: 'تاقیکردنەوەی نۆدەکانی کڵاود لە بەشی Simulator', done: false },
+      { id: 3, text: 'ئامادەکردنی کورتەی پرۆژەی کۆرس بۆ تاقیگە', done: false }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem('zanyareCloudTasks_v1') || 'null') || defaultTasks;
+    const taskList = document.getElementById('taskList');
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+
+    function saveTasks() {
+      localStorage.setItem('zanyareCloudTasks_v1', JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+      tasks.forEach(t => {
+        const li = document.createElement('li');
+        li.className = `task-item ${t.done ? 'done' : ''}`;
+        li.innerHTML = `
+          <label class="task-left">
+            <input type="checkbox" ${t.done ? 'checked' : ''} data-task-toggle="${t.id}" />
+            <span>${t.text}</span>
+          </label>
+          <button type="button" class="delete-btn" data-task-del="${t.id}" title="سڕینەوە">✕</button>
+        `;
+        taskList.appendChild(li);
+      });
+
+      const doneCount = tasks.filter(t => t.done).length;
+      document.getElementById('taskCounter').textContent = `${doneCount} / ${tasks.length} تەواو`;
+
+      taskList.querySelectorAll('[data-task-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = Number(cb.getAttribute('data-task-toggle'));
+          tasks = tasks.map(t => (t.id === id ? { ...t, done: !t.done } : t));
+          saveTasks();
+          renderTasks();
+        });
+      });
+
+      taskList.querySelectorAll('[data-task-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-task-del'));
+          tasks = tasks.filter(t => t.id !== id);
+          saveTasks();
+          renderTasks();
+        });
+      });
+    }
+
+    taskForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = taskInput.value.trim();
+      if (!val) return;
+      tasks.unshift({ id: Date.now(), text: val, done: false });
+      taskInput.value = '';
+      saveTasks();
+      renderTasks();
+    });
+
+    // Login Modal
+    const loginModal = document.getElementById('loginModal');
+    const openLoginBtn = document.getElementById('openLoginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const closeLoginModalBtn = document.getElementById('closeLoginModalBtn');
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+
+    openLoginBtn.addEventListener('click', () => {
+      loginStatus.textContent = '';
+      loginModal.classList.add('open');
+    });
+
+    function hideLoginModal() {
+      loginModal.classList.remove('open');
+    }
+
+    closeLoginModal.addEventListener('click', hideLoginModal);
+    closeLoginModalBtn.addEventListener('click', hideLoginModal);
+    loginModal.addEventListener('click', e => {
+      if (e.target === loginModal) hideLoginModal();
+    });
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const role = document.getElementById('studentRole').value;
+      if (!name) return;
+      loginStatus.textContent = `بەخێربێیت ${name} (${role}) — دانیشتنی تاقیگە چالاک کرا.`;
+      openLoginBtn.textContent = name;
+    });
+
+    // Initial Render
+    renderNodes();
+    updateTelemetry();
+    renderResources();
+    renderTasks();
+    addLog('تاقیگەی توێژینەوەی کڵاود و زیرەکی دەستکرد ئامادەیە.');
+  </script>
+</body>
+</html>
